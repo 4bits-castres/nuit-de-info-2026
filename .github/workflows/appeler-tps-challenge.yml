@@ -12,6 +12,6 @@ jobs:
     with:
       team-name: "4bits"
       identity-hash: "3cfd9369504c09ddc2e402a6f090083b822a8c31affef6e7a133ed4b340b47ea"
-      sonar-org: "4bits-castres_nuit-de-info-2026"
+      sonar-org: "4bits-castres"
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
