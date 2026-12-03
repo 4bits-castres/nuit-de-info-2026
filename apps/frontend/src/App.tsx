@@ -1,11 +1,14 @@
 import {BrowserRouter, Routes, Route, Navigate} from "react-router-dom";
 import {HomeView} from "@/views/home-view.tsx";
+import {AuthProvider} from "@/providers/auth-provider.tsx";
 
 export const App = () =>
-    <BrowserRouter>
-        <Routes>
-            <Route path="/home" element={<HomeView/>}/>
+    <AuthProvider>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/home" element={<HomeView/>}/>
 
-            <Route path="*" element={<Navigate to="/home" replace/>}/>
-        </Routes>
-    </BrowserRouter>
+                <Route path="*" element={<Navigate to="/home" replace/>}/>
+            </Routes>
+        </BrowserRouter>
+    </AuthProvider>
