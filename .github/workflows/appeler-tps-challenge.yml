@@ -11,7 +11,7 @@ jobs:
     uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
     with:
       team-name: "4bits-castres"
-      identity-hash: "3cfd9369504c09ddc2e402a6f090083b822a8c31affef6e7a133ed4b340b47ea"
+      identity-hash: "d7c6f96ef1c426e59c57f41ccaa70f8af031c5a7f66211b8f67ec71fc2131d06"
       sonar-org: "4bits-castres"
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
