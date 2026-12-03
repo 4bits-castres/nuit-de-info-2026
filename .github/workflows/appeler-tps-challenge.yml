@@ -10,7 +10,7 @@ jobs:
   tps-challenge:
     uses: Haingue/nuitdelinfo2026/.github/workflows/quality.yml@v1
     with:
-      team-name: "4bits"
+      team-name: "4bits-castres"
       identity-hash: "3cfd9369504c09ddc2e402a6f090083b822a8c31affef6e7a133ed4b340b47ea"
       sonar-org: "4bits-castres"
     secrets:
