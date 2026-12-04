@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: surf-spots-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: surf
+      POSTGRES_PASSWORD: surf
+      POSTGRES_DB: surf
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U surf -d surf"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - surf_pgdata:/var/lib/postgresql/data
+
+volumes:
+  surf_pgdata:
