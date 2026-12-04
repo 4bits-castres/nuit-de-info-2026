@@ -1,53 +1,77 @@
-interface HomeProps {
-    userName: string;
-    location: string;
-    temperature: number;
-    frequentationStatus: string;
-}
+import {LogOut, Sun, Users, Wind} from "lucide-react";
+import {useAuth} from "@/providers/auth-provider.tsx";
+import {Badge} from "@/components/ui/badge";
+import {Button} from "@/components/ui/button";
+import {Progress} from "@/components/ui/progress";
+import {Separator} from "@/components/ui/separator";
+import {Widget} from "@/components/views/home/widget";
 
-export function HomeView({
-                         userName,
-                         location,
-                         temperature,
-                         frequentationStatus,
-                     }: HomeProps) {
+const weather = {
+    location: "Côte des Basques, Biarritz",
+    temperature: 22,
+    condition: "Ensoleillé",
+    wind: "12 km/h",
+};
+
+const frequentation = {
+    status: "Peu fréquenté",
+    level: 28,
+    updatedAt: "il y a 5 min",
+};
+
+export const HomeView = () =>
+{
+    const {username, logout} = useAuth();
+
     return (
-        <div className="min-h-screen bg-[#121212] text-[#f0f0f0] flex justify-center p-4">
-            <main className="w-full max-w-sm border border-[#666666] rounded-2xl px-5 py-6 flex flex-col">
-                <header>
-                    <h1 className="text-xl font-medium text-left">Surfrider</h1>
-                    <h2 className="text-2xl font-normal text-center my-6">
-                        Welcome, {userName} !
-                    </h2>
-                </header>
-
-                <div className="flex flex-col items-center gap-6">
-                    {/* Section Weather */}
-                    <section className="w-full flex flex-col items-center">
-                        <h3 className="text-lg font-normal mb-2">Weather</h3>
-                        <div className="w-full max-w-[240px] h-48 border border-[#666666] rounded-[14px] p-4 flex flex-col justify-between items-center">
-                            <p className="text-lg">{location}</p>
-                            <div className="flex items-center justify-center gap-4 my-auto">
-                <span className="text-5xl leading-none" role="img" aria-label="Soleil">
-                  ☀️
-                </span>
-                                <span className="text-2xl font-medium">{temperature}°C</span>
-                            </div>
-                        </div>
-                    </section>
-
-                    <section className="w-full flex flex-col items-center">
-                        <h3 className="text-lg font-normal mb-2">Frequentation</h3>
-                        <div className="w-full max-w-[240px] h-48 border border-[#666666] rounded-[14px] p-4 flex flex-col justify-between items-center">
-                            <p className="text-lg">On location</p>
-                            <span className="text-5xl leading-none" role="img" aria-label="Surfeur">
-                🏄
-              </span>
-                            <p className="text-lg">{frequentationStatus}</p>
-                        </div>
-                    </section>
+        <div className="flex flex-1 flex-col gap-6">
+            <header className="flex items-start justify-between gap-4">
+                <div className="space-y-1">
+                    <p className="text-sm text-muted-foreground">Bonjour</p>
+                    <h1 className="text-2xl font-semibold tracking-tight">
+                        {username ?? "Surfeur"}
+                    </h1>
                 </div>
-            </main>
+                <Button variant="ghost" size="icon" onClick={logout} aria-label="Se déconnecter">
+                    <LogOut/>
+                </Button>
+            </header>
+
+            <div className="flex flex-col gap-4">
+                <Widget title="Météo" description={weather.location} icon={<Sun/>}>
+                    <div className="flex items-end justify-between gap-4">
+                        <div>
+                            <p className="text-4xl font-semibold tabular-nums">
+                                {weather.temperature}°C
+                            </p>
+                            <p className="text-sm text-muted-foreground">{weather.condition}</p>
+                        </div>
+                        <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                            <Wind className="size-4"/>
+                            <span>{weather.wind}</span>
+                        </div>
+                    </div>
+                </Widget>
+
+                <Widget title="Fréquentation" description="Conditions actuelles" icon={<Users/>}>
+                    <div className="flex flex-col gap-3">
+                        <div className="flex items-center justify-between gap-3">
+                            <Badge variant="secondary">{frequentation.status}</Badge>
+                            <span className="text-sm text-muted-foreground tabular-nums">
+                                {frequentation.level}%
+                            </span>
+                        </div>
+                        <Progress
+                            value={frequentation.level}
+                            aria-label={`Fréquentation : ${frequentation.level}%`}
+                        />
+                        <Separator/>
+                        <p className="text-xs text-muted-foreground">
+                            Mis à jour {frequentation.updatedAt}
+                        </p>
+                    </div>
+                </Widget>
+            </div>
         </div>
     );
-}
+};

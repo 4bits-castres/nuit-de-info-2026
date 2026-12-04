@@ -8,10 +8,10 @@ const ProtectedRoute = () =>
 {
     const {isAuthenticated} = useAuth();
 
-    if (!isAuthenticated)
-    {
-        return <Navigate to="/login" replace/>;
-    }
+    // if (!isAuthenticated)
+    // {
+    //     return <Navigate to="/login" replace/>;
+    // }
 
     return <Outlet/>;
 };
@@ -21,8 +21,9 @@ export const App = () =>
         <BrowserRouter>
             <Routes>
                 <Route path="/login" element={<LoginView/>}/>
+
                 <Route element={<ProtectedRoute/>}>
-                    <Route path="/" element={<MobileLayout/>}>
+                    <Route element={<MobileLayout/>}>
                         <Route index element={<Navigate to="/home" replace/>}/>
                         <Route path="/home" element={<HomeView/>}/>
                     </Route>
