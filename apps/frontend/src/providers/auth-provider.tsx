@@ -1,5 +1,44 @@
 import {createContext, useContext, useState, type ReactNode} from "react";
 
+const TOKEN_STORAGE_KEY = "surfbreak_token";
+const USERNAME_STORAGE_KEY = "surfbreak_username";
+
+const readStoredValue = (key: string) =>
+{
+    try
+    {
+        return localStorage.getItem(key);
+    }
+    catch
+    {
+        return null;
+    }
+};
+
+const writeStoredValue = (key: string, value: string) =>
+{
+    try
+    {
+        localStorage.setItem(key, value);
+    }
+    catch
+    {
+        // Storage can be disabled by the browser; the in-memory session still works.
+    }
+};
+
+const removeStoredValue = (key: string) =>
+{
+    try
+    {
+        localStorage.removeItem(key);
+    }
+    catch
+    {
+        // Ignore unavailable storage.
+    }
+};
+
 type AuthContextType = {
     token: string | null;
     username: string | null;
@@ -14,27 +53,27 @@ export const AuthProvider = ({children}: { children: ReactNode }) =>
 {
     const [token, setToken] = useState<string | null>(() =>
     {
-        return localStorage.getItem("jwt_token");
+        return readStoredValue(TOKEN_STORAGE_KEY);
     });
 
     const [username, setUsername] = useState<string | null>(() =>
     {
-        return localStorage.getItem("username");
+        return readStoredValue(USERNAME_STORAGE_KEY);
     });
 
     const login = (newToken: string, username: string) =>
     {
-        localStorage.setItem("jwt_token", newToken);
+        writeStoredValue(TOKEN_STORAGE_KEY, newToken);
+        writeStoredValue(USERNAME_STORAGE_KEY, username);
         setToken(newToken);
-        localStorage.setItem("username", username);
         setUsername(username);
     };
 
     const logout = () =>
     {
-        localStorage.removeItem("jwt_token");
+        removeStoredValue(TOKEN_STORAGE_KEY);
+        removeStoredValue(USERNAME_STORAGE_KEY);
         setToken(null);
-        localStorage.removeItem("username");
         setUsername(null);
     };
 
