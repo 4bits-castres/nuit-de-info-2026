@@ -1,0 +1,291 @@
+{
+  "id": "35091575-1d85-4fae-bd34-79d9344e3102",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.prelevements": {
+      "name": "prelevements",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "ville": {
+          "name": "ville",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "spot_id": {
+          "name": "spot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "surfeur": {
+          "name": "surfeur",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "date_prelevement": {
+          "name": "date_prelevement",
+          "type": "date",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "heure_debut_baignade": {
+          "name": "heure_debut_baignade",
+          "type": "time(0)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "heure_fin_baignade": {
+          "name": "heure_fin_baignade",
+          "type": "time(0)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "duree_baignade": {
+          "name": "duree_baignade",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "prelevements_spot_id_idx": {
+          "name": "prelevements_spot_id_idx",
+          "columns": [
+            {
+              "expression": "spot_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "prelevements_date_idx": {
+          "name": "prelevements_date_idx",
+          "columns": [
+            {
+              "expression": "date_prelevement",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "prelevements_ville_idx": {
+          "name": "prelevements_ville_idx",
+          "columns": [
+            {
+              "expression": "lower(\"ville\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "prelevements_surfeur_idx": {
+          "name": "prelevements_surfeur_idx",
+          "columns": [
+            {
+              "expression": "lower(\"surfeur\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "prelevements_spot_id_spots_id_fk": {
+          "name": "prelevements_spot_id_spots_id_fk",
+          "tableFrom": "prelevements",
+          "tableTo": "spots",
+          "columnsFrom": [
+            "spot_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "prelevements_duree_positive": {
+          "name": "prelevements_duree_positive",
+          "value": "\"prelevements\".\"duree_baignade\" > 0"
+        },
+        "prelevements_heures_coherentes": {
+          "name": "prelevements_heures_coherentes",
+          "value": "\"prelevements\".\"heure_fin_baignade\" > \"prelevements\".\"heure_debut_baignade\""
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.spots": {
+      "name": "spots",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "lieu": {
+          "name": "lieu",
+          "type": "varchar(200)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nb_baigneurs": {
+          "name": "nb_baigneurs",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "nb_praticants_activites_nautiques": {
+          "name": "nb_praticants_activites_nautiques",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "nb_bateaux_peche": {
+          "name": "nb_bateaux_peche",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "nb_bateaux_loisir": {
+          "name": "nb_bateaux_loisir",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "nb_bateaux_voile": {
+          "name": "nb_bateaux_voile",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "spots_lieu_unique": {
+          "name": "spots_lieu_unique",
+          "columns": [
+            {
+              "expression": "lower(\"lieu\")",
+              "asc": true,
+              "isExpression": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "spots_nb_baigneurs_positif": {
+          "name": "spots_nb_baigneurs_positif",
+          "value": "\"spots\".\"nb_baigneurs\" >= 0"
+        },
+        "spots_nb_praticants_nautiques_positif": {
+          "name": "spots_nb_praticants_nautiques_positif",
+          "value": "\"spots\".\"nb_praticants_activites_nautiques\" >= 0"
+        },
+        "spots_nb_bateaux_peche_positif": {
+          "name": "spots_nb_bateaux_peche_positif",
+          "value": "\"spots\".\"nb_bateaux_peche\" >= 0"
+        },
+        "spots_nb_bateaux_loisir_positif": {
+          "name": "spots_nb_bateaux_loisir_positif",
+          "value": "\"spots\".\"nb_bateaux_loisir\" >= 0"
+        },
+        "spots_nb_bateaux_voile_positif": {
+          "name": "spots_nb_bateaux_voile_positif",
+          "value": "\"spots\".\"nb_bateaux_voile\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
